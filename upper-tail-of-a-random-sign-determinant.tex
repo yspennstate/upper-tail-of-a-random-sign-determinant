@@ -1,0 +1,345 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{longtable,array}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[The upper tail of a random sign determinant]{The upper tail of the determinant of a random sign matrix }
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}
+
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\scshape\centering}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+Let $D_n$ be the determinant of an $n\times n$ matrix with independent uniform $\pm1$ entries. We prove that for every fixed $a>0$ and real $b$,
+\[
+\log\Pb\big(|D_n|\ge\sqrt{n!}\,e^{a\sqrt n\log n+b\sqrt n}\big)\le-2a^2n\log n+\big(2a^2-4a^2\log(4a)-4ab\big)n+o(n).
+\]
+At a given height this improves by a factor $e^{-4a^2n}$ the bound that follows from comparing even moments of order $2s\asymp\sqrt n$ with those of a Gaussian matrix. That comparison already shows that Vu's conjectured bound $\Pb(D_n=x)\le n^{-(1/2+o(1))n}$ holds for every $x$ with $|x|\ge\sqrt{n!}\,n^{\sqrt n/2}$; the sharper estimate gives $\Pb(D_n=x)\le n^{-n/2}e^{-(\log2-1/2+o(1))n}$ there. The improvement comes from computing the loss in each Gram--Schmidt step to first order: a sign row projected onto a subspace of dimension $d$ has $2s$-th moment $e^{-s(s-1)\sum_iP_{ii}^2/d^2+o(1)}$ times the Gaussian one. The typical range $|x|\lesssim\sqrt{n!}$, where most of the mass of $D_n$ lies, is not addressed.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{par:Mn}Let $M_n$ be an $n\times n$ matrix whose entries are independent and uniform on $\{-1,1\}$, and let $D_n=\det M_n$. Turán's identity $\E D_n^2=n!$ shows that $|D_n|$ is typically of order $\sqrt{n!}$ up to subexponential factors; Tao and Vu proved $|D_n|\ge\sqrt{n!}\,e^{-29\sqrt{n\log n}}$ with probability $1-o(1)$~\cite{TV06}, and Nguyen and Vu proved that $\log|D_n|$ satisfies a central limit theorem at the scale $\sqrt{\log n}$ around $\frac12\log(n-1)!$~\cite{NV14}. Costello and Vu showed that $|D_n|$ is concentrated within a factor $e^{O(n^{2/3}\log n)}$ of its typical value with polynomially small failure probability~\cite{CV09}.
+
+\phantomsection\label{par:vu}The probability of a single nonzero value is a different question. Vu writes that ``a completely open problem is to bound the probability that $\det M_n$ takes on a particular non-zero value'' and conjectures~\cite[Conjecture~6.8]{Vu21} that
+\begin{equation}\label{eq:vu}
+\Pb(D_n=x)\le n^{-(1/2+o(1))n}\qquad\text{for every }x\ne0 .
+\end{equation}
+\phantomsection\label{par:exp}The best general bound is exponential, $\sup_{x}\Pb(D_n=x)\le e^{-cn}$, which follows from the work of Kahn, Komlós and Szemerédi~\cite{KKS95} and was recently reproved for permanents and determinants by Hunter, Kwan and Sauermann~\cite{HKS25}. Since an atom is at most the tail, \eqref{eq:vu} holds for every $x$ in a range $|x|\ge X_n$ as soon as $\Pb(|D_n|\ge X_n)\le n^{-(1/2+o(1))n}$. Comparing even moments with those of a Gaussian matrix gives a tail bound of this strength from $X_n=\sqrt{n!}\,n^{\sqrt n/2}$ up to Hadamard's bound $n^{n/2}$ (Proposition~\ref{prop:gauss}). The following theorem sharpens that bound by a factor exponential in $n$.
+
+\phantomsection\label{par:asym}Asymptotic notation refers to $n\to\infty$. A constant in $O_\eta$ may depend on $\eta$, $o_{\Pb}(1)$ denotes a term tending to zero in probability, and $s\asymp\sqrt n$ means that $s/\sqrt n$ stays between two positive constants. We write $\|\cdot\|$ and $\langle\cdot,\cdot\rangle$ for the Euclidean norm and inner product, and put $(-1)!!=1$.
+
+\begin{theorem}\label{thm:main}
+\phantomsection\label{par:ab}For every fixed $a>0$ and $b\in\R$,
+\[
+\log\Pb\big(|D_n|\ge\sqrt{n!}\,e^{a\sqrt n\log n+b\sqrt n}\big)\le-2a^2n\log n+\big(2a^2-4a^2\log(4a)-4ab\big)n+o(n)\qquad(n\to\infty).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:vu}
+For every $x\ne0$ with $|x|\ge\sqrt{n!}\,n^{\sqrt n/2}$,
+\[
+\Pb(D_n=x)\le\Pb\big(|D_n|\ge\sqrt{n!}\,n^{\sqrt n/2}\big)\le n^{-n/2}e^{-(\log2-1/2+o(1))n},
+\]
+with $o(1)$ uniform in $x$. In particular \eqref{eq:vu} holds for all $x$ in this range, and $\Pb(D_n=x)\le n^{-n/2}$ there for all large $n$.
+\end{corollary}
+
+\begin{proof}
+Take $a=\frac12$ and $b=0$ in Theorem~\ref{thm:main}: the right side is $-\frac12n\log n+(\frac12-\log2)n+o(n)$, and $\log2-\frac12>0$.
+\end{proof}
+
+The estimate \eqref{eq:vu} in this range does not need Theorem~\ref{thm:main}: Proposition~\ref{prop:gauss} with $a=\frac12$ and $b=0$ gives $\Pb(|D_n|\ge\sqrt{n!}\,n^{\sqrt n/2})\le n^{-n/2}e^{(3/2-\log2)n+o(n)}=n^{-(1/2+o(1))n}$. What the theorem adds is that the factor multiplying $n^{-n/2}$ is exponentially small instead of exponentially large.
+
+For $a>\frac12$ the exponent $2a^2$ in Theorem~\ref{thm:main} exceeds $\frac12$, so the bound is stronger than \eqref{eq:vu} at those heights.
+
+\subsection*{Contribution}
+The results above give no information on the range $|x|\lesssim\sqrt{n!}$, which carries almost all the mass of $D_n$ and where \eqref{eq:vu} remains open; they also do not address the ``much weaker'' question in~\cite[Section~6]{Vu21} of the size of the support of $D_n$. Within the upper range, Theorem~\ref{thm:main} is new as stated, while \eqref{eq:vu} there already follows from Proposition~\ref{prop:gauss}. Earlier results control $|D_n|$ at the typical scale with polynomially small~\cite{CV09} or $o(1)$~\cite{TV06,NV14} failure probabilities, and fixed even moments of random determinants are classical~\cite{NRR54,Dem89} (for exact fourth and sixth moments with more general entry laws see~\cite{BLP25} and the references there); growing even moments of order $\sqrt n$, which drive Theorem~\ref{thm:main}, do not appear in these works. Two steps are standard: the comparison of even moments of a multilinear polynomial in signs with its Gaussian counterpart (Lemma~\ref{lem:dom}), and the Bartlett decomposition of a Gaussian determinant (Lemma~\ref{lem:gauss}). They give the bound with $6a^2$ in place of $2a^2$ in the coefficient of $n$ (Proposition~\ref{prop:gauss}). The order-$n$ improvement, which is what makes the bound at $|x|=\sqrt{n!}\,n^{\sqrt n/2}$ smaller than $n^{-n/2}$, comes from Proposition~\ref{prop:row}, an exact first-order formula for the $2s$-th moment of a projected sign row, proved with the Chen--Stein method of Arratia, Goldstein and Gordon~\cite{AGG89}.
+
+\subsection*{Organisation}
+Section~\ref{sec:gauss} proves the Gaussian comparison and the resulting bound. Section~\ref{sec:row} computes the moments of a projected sign row. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}. Section~\ref{sec:checks} reports exact and numerical checks.
+
+\section{Comparison with a Gaussian matrix}\label{sec:gauss}
+
+\begin{lemma}\label{lem:dom}
+\phantomsection\label{par:Gn}Let $G_n$ be an $n\times n$ matrix of independent standard Gaussian entries. For every integer $s\ge1$, $\E D_n^{2s}\le\E(\det G_n)^{2s}$. More generally, if some entries of $M_n$ are replaced by independent standard Gaussians, the $2s$-th moment of the determinant does not decrease.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{par:affine}The determinant is affine in each entry. Fix one entry $z$ and write the determinant as $A+Bz$, where $A,B$ are polynomials in the other entries and are independent of $z$. Then
+\[
+\E(A+Bz)^{2s}=\sum_{k=0}^{2s}\binom{2s}{k}\E\big[A^{2s-k}B^k\big]\,\E z^k .
+\]
+Odd moments of $z$ vanish for a sign and for a standard Gaussian. For even $k=2m$, $A^{2s-2m}B^{2m}\ge0$ and $\E\varepsilon^{2m}=1\le(2m-1)!!=\E g^{2m}$. Replacing the entries one at a time proves the claim. This comparison of even moments of multilinear polynomials is standard.
+\end{proof}
+
+\begin{lemma}\label{lem:gauss}
+\phantomsection\label{par:H}For integers $s\ge1$,
+\[
+\E(\det G_n)^{2s}=\prod_{d=1}^n\prod_{j=0}^{s-1}(d+2j),\qquad
+H_n(s):=\log\frac{\E(\det G_n)^{2s}}{(n!)^s}=\sum_{j=1}^{s-1}\log\binom{n+2j}{2j}.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{par:chi}By Gram--Schmidt and the rotation invariance of the Gaussian rows, $(\det G_n)^2$ is a product of independent variables $\chi^2_d$, $d=1,\dots,n$ (the Bartlett decomposition), and $\E(\chi_d^2)^s=\prod_{j=0}^{s-1}(d+2j)$. Dividing by $(n!)^s$ and using $\prod_{d=1}^n(d+2j)=(n+2j)!/(2j)!$ gives $\prod_{j=0}^{s-1}\binom{n+2j}{2j}$; the factor $j=0$ equals one.
+\end{proof}
+
+\begin{lemma}\label{lem:Hasym}
+For $s\asymp\sqrt n$,
+\[
+H_n(s)=s^2\log\frac{n}{2s}+\frac32s^2+O\Big(s\log n+\frac{s^3}{n}\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+For $1\le l\le n$, Stirling's formula gives $\log\binom{n+l}{l}=l\log(n/l)+l+O(\log(l+1)+l^2/n)$. With $l=2j$ and $\sum_{j<s}j=\frac{s^2}2+O(s)$, $\sum_{j<s}j\log j=\frac{s^2}2\log s-\frac{s^2}4+O(s\log s)$,
+\[
+H_n(s)=s^2\log n-s^2\log2-\Big(s^2\log s-\frac{s^2}2\Big)+s^2+O\Big(s\log n+\frac{s^3}n\Big),
+\]
+which is the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:gauss}
+For every fixed $a>0$ and $b\in\R$,
+\[
+\log\Pb\big(|D_n|\ge\sqrt{n!}\,e^{a\sqrt n\log n+b\sqrt n}\big)\le-2a^2n\log n+\big(6a^2-4a^2\log(4a)-4ab\big)n+o(n).
+\]
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{par:t}Let $t=a\sqrt n\log n+b\sqrt n$. By Markov's inequality and Lemmas~\ref{lem:dom} and~\ref{lem:gauss}, $\log\Pb(|D_n|\ge\sqrt{n!}\,e^t)\le H_n(s)-2st$ for every $s\ge1$. Take $s=\lfloor2a\sqrt n\rfloor$, so $s^2=4a^2n+O(\sqrt n)$ and $\log(n/2s)=\frac12\log n-\log(4a)+O(n^{-1/2})$. Lemma~\ref{lem:Hasym} gives $H_n(s)=2a^2n\log n-4a^2\log(4a)\,n+6a^2n+o(n)$, and $2st=4a^2n\log n+4abn+O(\sqrt n\log n)$.
+\end{proof}
+
+\section{Moments of a projected sign row}\label{sec:row}
+
+\phantomsection\label{par:P}Let $P$ be an orthogonal projection of rank $d$ in $\R^n$, let $\varepsilon$ be a uniform sign vector in $\{-1,1\}^n$ and $g$ a standard Gaussian vector in $\R^n$.
+
+\begin{proposition}\label{prop:row}
+\phantomsection\label{par:ceta}Fix $c>0$ and $0<\eta\le1$, and let $s=s(n)$ be integers with $s/\sqrt n\to c$. Uniformly over projections $P$ of rank $d\ge\eta n$,
+\[
+\frac{\E\|P\varepsilon\|^{2s}}{\prod_{j=0}^{s-1}(d+2j)}=\exp\Big(-s(s-1)\sum_i\frac{P_{ii}^2}{d^2}\Big)+o(1).
+\]
+In particular the ratio is at most $e^{-c^2}+o(1)$, and it is at most $1$ for every $P$ and $s$.
+\end{proposition}
+
+The bound $e^{-c^2}$ follows from $\sum_iP_{ii}^2\ge(\sum_iP_{ii})^2/n=d^2/n$; it is attained asymptotically when all diagonal entries of $P$ are equal, for instance for the projection of rank $n/2$ that averages the coordinates in pairs.
+
+\begin{proof}
+\phantomsection\label{par:rep}\emph{An exact representation.} Compute $\E\langle Pg,\varepsilon\rangle^{2s}$ in two ways. Given $\varepsilon$, $\langle Pg,\varepsilon\rangle=\langle g,P\varepsilon\rangle$ is centred Gaussian with variance $\|P\varepsilon\|^2$, so the moment is $(2s-1)!!\,\E\|P\varepsilon\|^{2s}$. Given $g$, put $Y=Pg$, a standard Gaussian vector in the range of $P$; its norm and direction $v=Y/\|Y\|$ are independent, $\|Y\|^2$ has the law $\chi^2_d$, and so the moment is $\prod_{j<s}(d+2j)\cdot\E_v\E_\varepsilon\langle v,\varepsilon\rangle^{2s}$. Hence the ratio in the proposition equals $\E_vR_s(v)$ with $R_s(v)=\E_\varepsilon\langle v,\varepsilon\rangle^{2s}/(2s-1)!!$. Expanding,
+\[
+\E_\varepsilon\langle v,\varepsilon\rangle^{2s}=\sum_{k_1+\dots+k_n=s}\frac{(2s)!}{\prod_i(2k_i)!}\prod_iv_i^{2k_i},
+\]
+and $(2k)!=2^kk!\,(2k-1)!!$ gives
+\begin{equation}\label{eq:Rrep}
+R_s(v)=\E\prod_i\frac1{(2K_i-1)!!},
+\end{equation}
+\phantomsection\label{par:occ}where $(K_i)$ are the occupancy numbers of $s$ independent draws from $\{1,\dots,n\}$ with probabilities $w_i=v_i^2$, and $(-1)!!=1!!=1$. In particular $R_s(v)\le1$, which gives the last claim.
+
+\phantomsection\label{par:T}\emph{Poisson approximation.} Let $T=\sum_i\binom{K_i}2$ be the number of pairs of draws with the same label, and $\lambda=\E T=\binom s2\sum_iw_i^2$. If all $K_i\le2$, the product in~\eqref{eq:Rrep} equals $3^{-T}$; some $K_i\ge3$ with probability at most $\binom s3\sum_iw_i^3$. The indicators of coincidence of the $\binom s2$ pairs of draws have the dependency neighbourhoods ``pairs sharing a draw'', of size at most $2s$, two overlapping pairs coincide together with probability $\sum_iw_i^3$, and indicators of pairs disjoint from a given pair are independent of it. By the theorem of Arratia, Goldstein and Gordon~\cite[Theorem~1]{AGG89} (with $b_3=0$), the total variation distance between $T$ and a Poisson variable of mean $\lambda$ is $O(s^3[(\sum_iw_i^2)^2+\sum_iw_i^3])$. Since $\E3^{-\mathrm{Poisson}(\lambda)}=e^{-2\lambda/3}$ and all quantities lie in $[0,1]$,
+\begin{equation}\label{eq:CS}
+\big|R_s(v)-e^{-2\lambda/3}\big|\le C\,s^3\Big[\Big(\sum_iw_i^2\Big)^2+\sum_iw_i^3\Big]
+\end{equation}
+with an absolute constant $C$.
+
+\phantomsection\label{par:dir}\emph{The direction.} The coordinates of $Y$ are centred Gaussian with $\Cov(Y)=P$, so $Y_i$ has variance $P_{ii}\le1$ and $\E\|Y\|^2=d$, $\Var\|Y\|^2=2d$. For $Q=\sum_iY_i^4$, $\E Q=3\sum_iP_{ii}^2$, and Isserlis' formula $\E X^4Z^4=9\alpha^2\beta^2+72\alpha\beta\gamma^2+24\gamma^4$ for a centred Gaussian pair with variances $\alpha,\beta$ and covariance $\gamma$ gives
+\[
+\Var Q=\sum_{i,j}\big(72P_{ii}P_{jj}P_{ij}^2+24P_{ij}^4\big)\le96\sum_{i,j}P_{ij}^2=96d .
+\]
+Since $\sum_iP_{ii}^2\ge d^2/n\ge\eta^2n$, Chebyshev's inequality gives $Q=\E Q\,(1+o_{\Pb}(1))$ and $\|Y\|^2=d(1+o_{\Pb}(1))$, with rates depending only on $n$ and $\eta$. A union bound gives $\max_iY_i^2\le6\log n$ with probability $1-O(n^{-2})$. On the intersection $\mathcal G$ of these events, whose probability tends to one uniformly in $P$,
+\[
+\sum_iw_i^2=\frac{Q}{\|Y\|^4}=\frac{3\sum_iP_{ii}^2}{d^2}(1+o(1)),\qquad\max_iw_i=O_\eta\Big(\frac{\log n}n\Big),
+\]
+so $s^3(\sum_iw_i^2)^2=O_\eta(n^{-1/2})$ and $s^3\sum_iw_i^3\le s^3\max_iw_i\sum_iw_i^2=O_\eta(n^{-1/2}\log n)$, using $\sum_iP_{ii}^2\le\sum_iP_{ii}=d$. Moreover $\frac23\lambda=s(s-1)\sum_iP_{ii}^2/d^2\,(1+o(1))$ on $\mathcal G$, and this quantity is at most $s^2/d=O(c^2/\eta)$. Hence on $\mathcal G$, by~\eqref{eq:CS}, $R_s(v)=\exp(-s(s-1)\sum_iP_{ii}^2/d^2)+o(1)$; off $\mathcal G$ both sides lie in $[0,1]$. Averaging over $v$ proves the proposition.
+\end{proof}
+
+\begin{remark}\label{rem:activation}
+\phantomsection\label{par:rem}The Poisson approximation can be replaced by inclusion--exclusion: give each pair of draws an independent mark of probability $\frac23$; given the labels, the probability that no marked pair coincides is $3^{-T}$, and the factorial moments of the number of marked coinciding pairs converge to those of a Poisson variable of mean $\frac23\lambda$ along subsequences on which $\lambda$ converges, because configurations of overlapping pairs contribute $O(s^v(\sum_iw_i^2)^h(\max_iw_i)^{v-2h})$ with $v>2h$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\phantomsection\label{par:rows}Let $\varepsilon_1,\dots,\varepsilon_n$ be the rows of $M_n$ and $P_k$ the orthogonal projection onto the orthogonal complement of $\varepsilon_1,\dots,\varepsilon_{k-1}$. If the rows are linearly independent, $D_n^2=\prod_{k=1}^n\|P_k\varepsilon_k\|^2$ and $P_k$ has rank $d_k=n-k+1$; otherwise $D_n=0$. Fix $c>0$, $0<\eta<1$ and integers $s$ with $s/\sqrt n\to c$. Conditioning on the first $k-1$ rows and applying Proposition~\ref{prop:row} to the independent row $\varepsilon_k$ (its bound $e^{-c^2}+o(1)$ when $d_k\ge\eta n$, its bound $1$ otherwise) gives, by induction on $k$,
+\[
+\E D_n^{2s}\le\big(e^{-c^2}+o(1)\big)^{\lceil(1-\eta)n\rceil}\prod_{k=1}^n\prod_{j=0}^{s-1}(d_k+2j)=\big(e^{-c^2}+o(1)\big)^{\lceil(1-\eta)n\rceil}\,\E(\det G_n)^{2s},
+\]
+where $o(1)$ depends only on $n$, $c$ and $\eta$. Hence $\limsup_n\frac1n\log[\E D_n^{2s}/\E(\det G_n)^{2s}]\le-(1-\eta)c^2$ for every $\eta$, so
+\[
+\log\frac{\E D_n^{2s}}{(n!)^s}\le H_n(s)-c^2n+o(n)=s^2\log\frac n{2s}+\frac{s^2}2+o(n)
+\]
+by Lemma~\ref{lem:Hasym} and $s^2=c^2n+o(n)$. With $c=2a$, $s=\lfloor2a\sqrt n\rfloor$ and $t=a\sqrt n\log n+b\sqrt n$, Markov's inequality gives
+\[
+\log\Pb\big(|D_n|\ge\sqrt{n!}\,e^t\big)\le s^2\log\frac n{2s}+\frac{s^2}2-2st+o(n),
+\]
+and the computation in the proof of Proposition~\ref{prop:gauss}, now with $\frac{s^2}2=2a^2n+o(n)$ in place of $\frac32s^2$, gives Theorem~\ref{thm:main}. \qed
+
+\begin{remark}\label{rem:sharp}
+The choice $s=\lfloor2a\sqrt n\rfloor$ is optimal for the leading term $-2a^2n\log n$. A matching lower bound $\log\Pb(|D_n|\ge\sqrt{n!}\,e^t)\ge-(1+o(1))t^2/\log(n/t)$ for $\sqrt n\log n\lesssim t\ll n$ is plausible but is not proved here; see Open problem~1.
+\end{remark}
+
+\section{Exact and numerical checks}\label{sec:checks}
+
+\begin{remark}\label{rem:checks}
+The program \texttt{code/moments.py} computes even moments of $D_n$ for $n\le5$ by exhaustive enumeration in exact integer arithmetic and compares them with Lemma~\ref{lem:gauss}; it confirms $\E D_n^2=n!$, $\E D_5^4=68160$ and $\E D_n^{2s}\le\E(\det G_n)^{2s}$ in the cases listed in \texttt{data/moments.tsv}. The value $68160$ agrees with the classical fourth-moment formula $(n!)^2\sum_j\frac{(-2)^j}{j!}\binom{n-j+2}{2}$ for entries with fourth moment one~\cite{NRR54,Dem89}. The program \texttt{code/hu04\_projected\_moments.py} evaluates the left side of Proposition~\ref{prop:row} exactly through~\eqref{eq:Rrep} for coordinate projections and for projections averaging coordinate pairs (output \texttt{data/hu04\_projected\_moments.tsv}). At $n=2^{24}$, $d=n/2$ and $s=4096$ the ratios are $0.13548949$ and $0.36802920$, against the limits $e^{-2}=0.13533528$ and $e^{-1}=0.36787944$ given by the proposition. These are floating-point checks; no proof uses them.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The sharp upper tail.} Is $\log\Pb(|D_n|\ge\sqrt{n!}\,e^t)=-(1+o(1))\,t^2/\log(n/t)$ for $\sqrt n\log n\le t=o(n)$? The upper bound of Theorem~\ref{thm:main} has this form at $t=a\sqrt n\log n$. A lower bound needs a tilted second-moment argument that produces many rows with large projected norms; the moment method used here gives only upper bounds.
+\item \emph{Vu's conjecture at typical heights.} Does $\Pb(D_n=x)\le n^{-(1/2+o(1))n}$ hold for all $x\ne0$, in particular for $|x|\le\sqrt{n!}$~\cite[Conjecture~6.8]{Vu21}? The proof above bounds the whole tail $\Pb(|D_n|\ge|x|)$ and is useless once this tail is of order one; any progress needs anticoncentration of $D_n$ on individual values, which magnitude moments cannot see.
+\item \phantomsection\label{par:X}\emph{The intermediate range.} What is $\sup_{|x|\ge X}\Pb(D_n=x)$ for $\sqrt{n!}\le X\le\sqrt{n!}\,n^{\sqrt n/2}$? There the tail bounds proved here do not reach $n^{-(1/2+o(1))n}$, so they do not give~\eqref{eq:vu}.
+\item \phantomsection\label{par:mu}\emph{Other entry distributions.} For independent entries with mean zero, variance one and a sub-Gaussian law, does Theorem~\ref{thm:main} hold with $2a^2-4a^2\log(4a)$ replaced by a constant depending on the fourth moment $\mu_4$? Lemma~\ref{lem:dom} uses $\E z^{2m}\le(2m-1)!!$ for all $m$, which holds for signs but not for every distribution, and the penalty $3^{-T}$ in~\eqref{eq:Rrep} becomes a function of the moments of the entries.
+\item \emph{Lower-order corrections.} Is the coefficient $2a^2-4a^2\log(4a)$ of $n$ sharp? Proposition~\ref{prop:row} is used only through the bound $e^{-c^2}$; projections with unequal diagonals give a smaller ratio, and the Gram--Schmidt projections of a random sign matrix have nearly equal diagonals only on average.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Data and code availability}
+
+The programs of Remark~\ref{rem:checks}, which compute exact small moments of $D_n$ and the projected-row moments, are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}.
+\begin{sloppypar}
+The source files, the programs, their outputs and the compiled paper are at
+\url{https://github.com/yspennstate/upper-tail-of-a-random-sign-determinant}.
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}.
+\end{sloppypar}
+
+\section*{Declaration of competing interest}
+
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, Propositions~\ref{prop:gauss} and~\ref{prop:row} and the programs of Remark~\ref{rem:checks} were produced by an OpenAI Codex agent (GPT-6.2). Claude agents (Anthropic) then checked the proofs independently, and a Claude agent wrote the text of the paper. A further Claude agent prepared the release copy of the paper and checked its typesetting, and another Claude agent reviewed the final text of the paper before release. No proof assistant was used. The question is due to Vu~\cite{Vu21}; the Poisson approximation to Arratia, Goldstein and Gordon~\cite{AGG89}; the comparison of even moments with Gaussian ones and the Bartlett decomposition are standard; these results are theirs. The author directed the work. The author takes full responsibility for the content of this paper.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AGG89}
+R.~Arratia, L.~Goldstein and L.~Gordon,
+\emph{Two moments suffice for Poisson approximations: the Chen--Stein method},
+Ann.\ Probab.\ \textbf{17} (1989), 9--25. \url{https://doi.org/10.1214/aop/1176991491}
+
+\bibitem{BLP25} D.~Beck, Z.~Lv and A.~Potechin, \emph{Analysing the moments of the determinant of a random matrix via analytic combinatorics of permutation tables}, preprint, 2025, arXiv:2507.03651.
+
+\bibitem{CV09}
+K.~P.~Costello and V.~Vu,
+\emph{Concentration of random determinants and permanent estimators},
+SIAM J.\ Discrete Math.\ \textbf{23} (2009), 1356--1371. \url{https://doi.org/10.1137/080733784}; arXiv:0905.1909.
+
+\bibitem{Dem89}
+A.~Dembo,
+\emph{On random determinants},
+Quart.\ Appl.\ Math.\ \textbf{47} (1989), 185--195. \url{https://doi.org/10.1090/qam/998095}
+
+\bibitem{HKS25}
+Z.~Hunter, M.~Kwan and L.~Sauermann,
+\emph{Exponential anticoncentration of the permanent},
+preprint, 2025, arXiv:2509.22577.
+
+\bibitem{KKS95}
+J.~Kahn, J.~Komlós and E.~Szemerédi,
+\emph{On the probability that a random $\pm1$-matrix is singular},
+J.\ Amer.\ Math.\ Soc.\ \textbf{8} (1995), 223--240. \url{https://doi.org/10.1090/S0894-0347-1995-1260107-2}
+
+\bibitem{NV14}
+H.~H.~Nguyen and V.~Vu,
+\emph{Random matrices: law of the determinant},
+Ann.\ Probab.\ \textbf{42} (2014), 146--167. \url{https://doi.org/10.1214/12-AOP791}
+
+\bibitem{NRR54}
+H.~Nyquist, S.~O.~Rice and J.~Riordan,
+\emph{The distribution of random determinants},
+Quart.\ Appl.\ Math.\ \textbf{12} (1954), 97--104. \url{https://doi.org/10.1090/qam/63591}
+
+\bibitem{TV06}
+T.~Tao and V.~Vu,
+\emph{On random $\pm1$ matrices: singularity and determinant},
+Random Structures Algorithms \textbf{28} (2006), 1--23. \url{https://doi.org/10.1002/rsa.20109}
+
+\bibitem{Vu21}
+V.~H.~Vu,
+\emph{Recent progress in combinatorial random matrix theory},
+Probab.\ Surv.\ \textbf{18} (2021), 179--200. \url{https://doi.org/10.1214/20-PS346}
+
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}ll}
+Symbol & Meaning & Section & Page\\ \hline
+\endfirsthead
+Symbol & Meaning & Section & Page\\ \hline
+\endhead
+$n$ & size of the matrix; all limits are as $n\to\infty$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:Mn]{p.~\pageref*{par:Mn}}}\\
+$M_n$ & random matrix with independent uniform $\pm1$ entries & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:Mn]{p.~\pageref*{par:Mn}}}\\
+$D_n$ & determinant of $M_n$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:Mn]{p.~\pageref*{par:Mn}}}\\
+$\Pb$, $\E$, $\Var$ & probability, expectation, variance & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:Mn]{p.~\pageref*{par:Mn}}}\\
+$x$ & a particular nonzero value of $D_n$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:vu]{p.~\pageref*{par:vu}}}\\
+$X_n$ & threshold above which the atoms are bounded & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:vu]{p.~\pageref*{par:vu}}}\\
+$c$ in $e^{-cn}$ & unspecified positive constant of the general exponential bound & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:exp]{p.~\pageref*{par:exp}}}\\
+$a$, $b$ & parameters of the height $\sqrt{n!}\,e^{a\sqrt n\log n+b\sqrt n}$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:ab]{p.~\pageref*{par:ab}}}\\
+$o$, $O$, $O_\eta$, $o_{\Pb}$, $\asymp$ & asymptotic notation & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:asym]{p.~\pageref*{par:asym}}}\\
+$\|\cdot\|$, $\langle\cdot,\cdot\rangle$, $(-1)!!$ & Euclidean norm, inner product, the convention $(-1)!!=1$ & \mbox{\hyperref[sec:intro]{Section~\ref*{sec:intro}}} & \mbox{\hyperref[par:asym]{p.~\pageref*{par:asym}}}\\
+$G_n$ & matrix of independent standard Gaussian entries & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:Gn]{p.~\pageref*{par:Gn}}}\\
+$s$ & positive integer; the moments taken have order $2s$ & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:Gn]{p.~\pageref*{par:Gn}}}\\
+$z$, $A$, $B$ & one matrix entry and the coefficients in the expansion $A+Bz$ & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:affine]{p.~\pageref*{par:affine}}}\\
+$k$, $m$ & indices of the binomial expansion, $k=2m$ & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:affine]{p.~\pageref*{par:affine}}}\\
+$g$, $\varepsilon$ (scalar) & standard Gaussian variable and random sign & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:affine]{p.~\pageref*{par:affine}}}\\
+$H_n(s)$ & logarithm of $\E(\det G_n)^{2s}/(n!)^s$ & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:H]{p.~\pageref*{par:H}}}\\
+$j$, $d$ in the products & indices of the Bartlett product & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:H]{p.~\pageref*{par:H}}}\\
+$\chi^2_d$ & chi-square variable with $d$ degrees of freedom & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:chi]{p.~\pageref*{par:chi}}}\\
+$t$ & exponent of the height above its typical value, $a\sqrt n\log n+b\sqrt n$ & \mbox{\hyperref[sec:gauss]{Section~\ref*{sec:gauss}}} & \mbox{\hyperref[par:t]{p.~\pageref*{par:t}}}\\
+$P$ & orthogonal projection in $\R^n$, entries $P_{ij}$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:P]{p.~\pageref*{par:P}}}\\
+$d$ & rank of $P$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:P]{p.~\pageref*{par:P}}}\\
+$\varepsilon$, $g$ (vectors) & uniform sign vector and standard Gaussian vector in $\R^n$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:P]{p.~\pageref*{par:P}}}\\
+$c$, $\eta$ & limit of $s/\sqrt n$ and lower bound for $d/n$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:ceta]{p.~\pageref*{par:ceta}}}\\
+$Y$, $v$ & $Y=Pg$ and its direction $Y/\|Y\|$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:rep]{p.~\pageref*{par:rep}}}\\
+$R_s(v)$ & normalised $2s$-th moment of $\langle v,\varepsilon\rangle$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:rep]{p.~\pageref*{par:rep}}}\\
+$k_i$, $K_i$ & multinomial exponents and occupancy numbers & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:rep]{p.~\pageref*{par:rep}}}\\
+$w_i$ & the weights $v_i^2$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:occ]{p.~\pageref*{par:occ}}}\\
+$T$, $\lambda$ & number of coinciding pairs of draws and its mean & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:T]{p.~\pageref*{par:T}}}\\
+$C$, $b_3$ & absolute constant and third error term of the Chen--Stein bound & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:T]{p.~\pageref*{par:T}}}\\
+$\Cov$ & covariance matrix & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:dir]{p.~\pageref*{par:dir}}}\\
+$Q$ & sum of fourth powers, $\sum_iY_i^4$ & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:dir]{p.~\pageref*{par:dir}}}\\
+$X$, $Z$, $\alpha$, $\beta$, $\gamma$ & centred Gaussian pair, its variances and covariance & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:dir]{p.~\pageref*{par:dir}}}\\
+$\mathcal G$ & event on which the direction is typical & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:dir]{p.~\pageref*{par:dir}}}\\
+$v$, $h$ (exponents) & exponents counting an overlapping configuration of pairs & \mbox{\hyperref[sec:row]{Section~\ref*{sec:row}}} & \mbox{\hyperref[par:rem]{p.~\pageref*{par:rem}}}\\
+$\varepsilon_1,\dots,\varepsilon_n$, $\varepsilon_k$, $P_k$, $d_k$ & $k$-th row, projection off the earlier rows, its rank & \mbox{\hyperref[sec:proof]{Section~\ref*{sec:proof}}} & \mbox{\hyperref[par:rows]{p.~\pageref*{par:rows}}}\\
+$X$ (threshold) & lower end of the range in the third open problem & \mbox{\hyperref[sec:open]{Section~\ref*{sec:open}}} & \mbox{\hyperref[par:X]{p.~\pageref*{par:X}}}\\
+$\mu_4$ & fourth moment of the entry law & \mbox{\hyperref[sec:open]{Section~\ref*{sec:open}}} & \mbox{\hyperref[par:mu]{p.~\pageref*{par:mu}}}\\
+\end{longtable}
+
+
+\end{document}
